@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Новая вкладка</title>
+    <link rel="icon" href="blank.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="links.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <nav aria-label="Сервисы Google">
+      <a href="https://mail.google.com/">Почта</a><a href="https://images.google.com/">Картинки</a>
+      <button popovertarget="services" aria-label="Приложения Google" title="Приложения Google">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+          <path
+            d="M2 2h3v3H2zm6.5 0h3v3h-3zM15 2h3v3h-3zM2 8.5h3v3H2zm6.5 0h3v3h-3zm6.5 0h3v3h-3zM2 15h3v3H2zm6.5 0h3v3h-3zm6.5 0h3v3h-3z"
+          />
+        </svg>
+      </button>
+      <a
+        class="account"
+        href="https://myaccount.google.com/"
+        title="Аккаунт Google"
+        aria-label="Аккаунт Google"
+        ><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21v-2a8 5 0 0 1 16 0v2Z" /></svg
+      ></a>
+    </nav>
+    <div id="services" popover>
+      <a href="https://drive.google.com/">Диск</a><a href="https://docs.google.com/">Документы</a
+      ><a href="https://calendar.google.com/">Календарь</a>
+      <a href="https://maps.google.com/">Карты</a
+      ><a href="https://translate.google.com/">Переводчик</a
+      ><a href="https://photos.google.com/">Фото</a> <a href="https://www.youtube.com/">YouTube</a
+      ><a href="https://meet.google.com/">Meet</a><a href="https://keep.google.com/">Keep</a>
+    </div>
+    <main>
+      <h1 aria-label="Google">
+        <span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span>
+      </h1>
+      <form id="search" action="https://www.google.com/search" method="get">
+        <button aria-label="Поиск">
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="10" cy="10" r="6.5" />
+            <path d="m15 15 6 6" />
+          </svg>
+        </button>
+        <input
+          name="q"
+          aria-label="Поиск в Google или адрес сайта"
+          placeholder="Введите поисковый запрос или URL"
+          autocomplete="off"
+          required
+        />
+      </form>
+      <section id="grid" aria-label="Быстрый доступ"></section>
+      <div class="bar">
+        <h2>Папки</h2>
+        <input id="filter" type="search" aria-label="Поиск по ярлыкам" placeholder="Найти ярлык" />
+      </div>
+      <section id="groups" aria-label="Папки"></section>
+      <p id="empty" hidden>Ничего не найдено</p>
+    </main>
+    <dialog id="folder">
+      <header>
+        <h2></h2>
+        <button aria-label="Закрыть">×</button>
+      </header>
+      <section></section>
+    </dialog>
+    <dialog id="edit">
+      <form>
+        <header>
+          <h2>Изменить ярлык</h2>
+          <button type="button" aria-label="Закрыть">×</button>
+        </header>
+        <div id="preview"></div>
+        <label>Адрес<input name="address" placeholder="Вставьте ссылку" autocomplete="off" /></label
+        ><label
+          >Название<input name="label" placeholder="Определится по адресу" maxlength="100" /></label
+        ><label>Расположение<select name="destination"></select></label>
+        <footer>
+          <button type="button" id="remove">Убрать</button><button type="submit">Готово</button>
+        </footer>
+      </form>
+    </dialog>
+    <button id="prefs" aria-label="Настройки табло" title="Настройки табло">
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+      >
+        <path d="M3 7h3m6 0h9M3 17h9m6 0h3" />
+        <circle cx="9" cy="7" r="3" />
+        <circle cx="15" cy="17" r="3" />
+      </svg>
+    </button>
+    <dialog id="settings">
+      <header>
+        <h2>Настройки табло</h2>
+        <button aria-label="Закрыть">×</button>
+      </header>
+      <label
+        >Оформление<select id="appearance">
+          <option value="chrome">Как в Chrome</option>
+          <option value="system">Системная тема</option>
+          <option value="light">Светлая</option>
+          <option value="dark">Тёмная</option>
+          <option id="ownMode" value="custom" disabled>Свой фон</option>
+        </select></label
+      >
+      <div class="backgroundTools">
+        <button id="choosePhoto">Выбрать картинку</button
+        ><input
+          id="photoFile"
+          type="file"
+          accept="image/png,image/jpeg,image/webp,image/avif"
+          hidden
+        /><label><input id="pickColor" type="color" value="#3c3c3c" />Цвет фона</label>
+      </div>
+      <div id="themeStatus"></div>
+      <h3>Ярлыки и настройки</h3>
+      <div id="stateStatus"></div>
+      <button id="newGroup">Создать папку</button
+      ><button id="undo">Вернуть предыдущую версию</button>
+      <button id="backup">Сохранить копию в файл</button>
+      <button id="restore">Восстановить из файла</button
+      ><input id="import" type="file" accept=".json" hidden />
+      <small>Копия содержит адреса сайтов и выбранный фон. Храните её в личной папке.</small>
+    </dialog>
+    <div id="notice" role="status" hidden></div>
+  </body>
+</html>
