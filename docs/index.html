@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tablo — новая вкладка с папками и поиском</title>
+<meta name="description" content="Соберите любимые сайты на новой вкладке Chrome и Edge. Папки, поиск по ярлыкам и свой фон. Бесплатное расширение Tablo.">
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="site.css">
+<meta property="og:image" content="https://kavo-k.github.io/Tablo/light.png">
+</head><body>
+<header><a class="brand" href="./"><img src="icon.png" alt="">Tablo</a><nav><a href="#install">Установка</a><a href="https://github.com/kavo-k/Tablo">GitHub ↗</a></nav></header>
+<main>
+<section class="hero">
+<div class="copy"><p class="eyebrow">ДЛЯ CHROME И EDGE</p>
+<h1>Ваши сайты.<br><em>Одна вкладка.</em></h1>
+<p class="lead">Оставьте любимые сайты под рукой, а остальные соберите в папки. Одна строка ищет и по ярлыкам, и в интернете.</p>
+<a class="download" href="https://github.com/kavo-k/Tablo/releases/download/v2.0.1/Tablo-2.0.1.zip"><svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать Tablo</a>
+<p class="meta">Бесплатно · ZIP · Версия 2.0.1</p></div>
+<div class="gallery">
+<a class="frame" href="light.png" title="Открыть снимок целиком"><img id="preview" src="light.png" alt="Светлая тема Tablo" width="1280" height="800"></a>
+<div class="switch" role="group" aria-label="Предпросмотр Tablo">
+<button data-img="light" aria-pressed="true">Светлая</button><button data-img="dark" aria-pressed="false">Тёмная</button><button data-img="folder" aria-pressed="false">Папки</button><button data-img="palette" aria-pressed="false">Настройки</button>
+</div></div>
+</section>
+<section id="install"><h2>Как установить Tablo</h2>
+<ol><li><strong>Распакуйте ZIP</strong><p>Сохраните папку в постоянном месте. Браузер будет загружать Tablo из неё.</p></li>
+<li><strong>Откройте расширения</strong><p>Введите в адресной строке <code>chrome://extensions</code> или <code>edge://extensions</code> и включите режим разработчика.</p></li>
+<li><strong>Выберите папку</strong><p>Нажмите «Загрузить распакованное расширение» и выберите папку с <code>manifest.json</code>. Откройте вкладку через <kbd>Ctrl + T</kbd>.</p></li></ol>
+<details><summary>Как собрать сайты в папку?</summary><p>Нажмите плюс в центре, чтобы добавить сайт. Перетащите один ярлык на другой и назовите папку. Для изменения порядка перетащите ярлык к краю соседнего.</p></details>
+<details><summary>Какие данные сохраняются?</summary><p>По умолчанию ярлыки и настройки остаются на устройстве. Синхронизацию папок и адресов можно включить отдельно. <a href="privacy.html">Подробнее о данных</a></p></details>
+<details><summary>Как обновить расширение вручную?</summary><p>Сохраните резервную копию через карандаш на новой вкладке. Замените файлы в прежней папке и нажмите кнопку перезагрузки на карточке Tablo в списке расширений.</p></details>
+</section></main>
+<footer><b>Tablo</b><a href="privacy.html">Конфиденциальность</a><a href="https://github.com/kavo-k/Tablo/issues">Обратная связь ↗</a></footer>
+<script>
+const picture=document.querySelector('#preview')
+const buttons=document.querySelectorAll('[data-img]')
+for(const b of buttons)b.onclick=()=>{
+ picture.src=picture.parentElement.href=b.dataset.img+'.png'
+ picture.alt='Tablo · '+b.textContent
+ for(const el of buttons)el.setAttribute('aria-pressed',String(el===b))
+}
+</script></body></html>
