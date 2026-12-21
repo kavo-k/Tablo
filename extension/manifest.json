@@ -1,10 +1,17 @@
 {
   "manifest_version": 3,
   "name": "Tablo",
-  "description": "Новая вкладка с локальными ярлыками, папками и поиском Google.",
-  "version": "1.4.0",
+  "description": "Новая вкладка с папками, быстрым поиском по ярлыкам и собственным фоном. Сайты и настройки хранятся на устройстве.",
+  "version": "2.0.0",
   "chrome_url_overrides": {
     "newtab": "index.html"
   },
-  "permissions": ["favicon", "storage", "nativeMessaging"]
+  "permissions": [
+    "favicon",
+    "storage",
+    "search"
+  ],
+  "icons": {
+    "128": "icon.png"
+  }
 }
