@@ -1,0 +1,26 @@
+name: Publish Tablo
+on:
+  push:
+    tags: ['v*.*.*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check and package extension
+        working-directory: extension
+        run: |
+          version=$(node -p 'require("./manifest.json").version')
+          test "$GITHUB_REF_NAME" = "v$version"
+          node --check app.js
+          node --check links.js
+          zip -X "../Tablo-$version.zip" manifest.json index.html style.css app.js links.js icon.png
+      - name: Publish ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" Tablo-*.zip --verify-tag --title "Tablo ${GITHUB_REF_NAME#v}" --notes-file CHANGELOG.md
